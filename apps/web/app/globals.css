@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * Short aliases over the generated Spindle semantic tokens (see tokens.css).
+ * Values are never hard-coded here; change a token source, not these.
+ */
+@theme inline {
+  --color-canvas: var(--color-background-base);
+  --color-surface: var(--color-surface-primary);
+  --color-tint: var(--color-surface-secondary);
+  --color-tint-2: var(--color-surface-tertiary);
+  --color-ink: var(--color-text-high-emphasis);
+  --color-ink-sub: var(--color-text-medium-emphasis);
+  --color-ink-faint: var(--color-text-low-emphasis);
+  --color-accent: var(--color-surface-accent-primary);
+  --color-accent-hover: var(--color-hover-contained-button);
+  --color-accent-soft: var(--color-surface-accent-primary-light);
+  --color-accent-soft-hover: var(--color-hover-lighted-button);
+  --color-accent-text: var(--color-text-accent-primary);
+  --color-brand: var(--color-brand-ameba-green);
+  --color-line: var(--color-border-low-emphasis);
+  --color-line-mid: var(--color-border-medium-emphasis);
+  --color-line-strong: var(--color-border-high-emphasis);
+  --color-danger: var(--color-text-caution);
+  --color-danger-soft: var(--color-surface-caution-light);
+  --color-focus: var(--color-focus-clarity);
+  --color-rating: var(--color-object-rating);
+  --color-secondary: var(--color-surface-accent-secondary);
+  --color-secondary-soft: var(--color-surface-accent-secondary-light);
+
+  --shadow-card: var(--shadow-box-shadow-lv2-weak);
+  --shadow-raised: var(--shadow-box-shadow-lv4-normal);
+  --shadow-pop: var(--shadow-box-shadow-lv6-normal);
+
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "Yu Gothic Medium", sans-serif;
+}
+
+body {
+  background: var(--color-background-base);
+  color: var(--color-text-high-emphasis);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "Yu Gothic Medium", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: var(--color-tap-highlight-base);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.35;
+}
+
+/* Spindle focus: 2px Focus Blue, 1px offset, keyboard only. */
+:focus-visible {
+  outline: 2px solid var(--color-focus-clarity);
+  outline-offset: 1px;
+}
+
+/* Spindle TextField: 8px radius, medium border, 3px ambiguous-blue ring on focus. */
+.field-input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--color-border-medium-emphasis);
+  border-radius: 8px;
+  background: var(--color-surface-primary);
+  color: var(--color-text-high-emphasis);
+  padding: 0 var(--sp-lv6);
+  font: inherit;
+  transition: box-shadow 0.3s;
+}
+textarea.field-input {
+  padding-block: var(--sp-lv4);
+}
+.field-input::placeholder {
+  color: var(--color-text-disable);
+}
+.field-input:focus {
+  border-color: var(--color-border-high-emphasis);
+  box-shadow: 0 0 0 3px var(--color-focus-ambiguous);
+  outline: none;
+}
+.field-input:focus:not(:focus-visible) {
+  border-color: var(--color-border-medium-emphasis);
+  box-shadow: none;
+}
+.field-input:user-invalid,
+.field-input[aria-invalid="true"] {
+  background: var(--color-surface-caution-light);
+  border-color: var(--color-border-caution);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
