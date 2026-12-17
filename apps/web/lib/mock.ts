@@ -155,3 +155,22 @@ export const SEED_PROGRESS = {
   done: ["rf-1", "rf-2", "rf-3", "rf-4", "dl-1", "dl-2", "dl-3", "dl-4", "dl-5"],
   completedAt: { "data-literacy": "2026-08-30" } as Record<string, string>,
 };
+
+export const isoDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+/** Demo study history (minutes per day) ending yesterday, from a fixed seed. Replaced by real activity data later. */
+export function seedActivity(today = new Date()): Record<string, number> {
+  let seed = 329;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const out: Record<string, number> = {};
+  for (let i = 200; i >= 1; i--) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+    const weekend = d.getDay() === 0 || d.getDay() === 6;
+    let m = rand() < (weekend ? 0.55 : 0.25) ? 0 : Math.round((weekend ? 15 : 25) + rand() * (weekend ? 40 : 80));
+    if (i >= 1 && i <= 5) m = [40, 65, 30, 55, 45][5 - i];
+    if (i === 6) m = 0;
+    if (m > 0) out[isoDay(d)] = m;
+  }
+  return out;
+}

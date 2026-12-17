@@ -14,7 +14,7 @@ const PASS = 0.7;
 function VideoPlayer({ lesson }: { lesson: Lesson }) {
   const [playing, setPlaying] = useState(false);
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--color-brand-ameba-black)]">
+    <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--gray-100)]">
       <div aria-hidden className="absolute inset-0 bg-[var(--primary-green-100)]" />
       <div className="absolute inset-0 grid place-items-center">
         <button

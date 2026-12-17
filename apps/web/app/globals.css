@@ -96,3 +96,18 @@ textarea.field-input {
     scroll-behavior: auto !important;
   }
 }
+
+/* Heatmap cells, tinted with Spindle Primary Green primitives. */
+.hc {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--color-surface-tertiary);
+  transition: background-color 0.5s, box-shadow 0.2s;
+}
+.hc.l1 { background: var(--primary-green-10); }
+.hc.l2 { background: var(--primary-green-30); }
+.hc.l3 { background: var(--primary-green-50); }
+.hc.l4 { background: var(--primary-green-70); }
+.hc.now { box-shadow: inset 0 0 0 1.5px var(--color-border-high-emphasis); }
+.hc.on { box-shadow: 0 0 0 2px var(--color-surface-primary), 0 0 0 3.5px var(--color-text-high-emphasis); }

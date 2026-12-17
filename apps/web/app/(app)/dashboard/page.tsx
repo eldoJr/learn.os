@@ -4,9 +4,10 @@ import Link from "next/link";
 import { Cover, CourseCard, ProgressBar } from "@/components/course-ui";
 import { buttonClass } from "@/components/button-class";
 import { Icon } from "@/components/icons";
+import { StudyStreak } from "@/components/study-streak";
 import { useAuth } from "@/lib/auth";
 import { allLessons, COURSES, formatDuration } from "@/lib/mock";
-import { courseProgress, enrolledCourses, nextLesson, useProgress } from "@/lib/progress";
+import { courseProgress, enrolledCourses, nextLesson, setGoal, useProgress } from "@/lib/progress";
 
 function Stat({ label, value, icon }: { label: string; value: string | number; icon: "book" | "check" | "clock" | "award" }) {
   return (
@@ -84,6 +85,25 @@ export default function DashboardPage() {
         <Stat label="Time learned" value={formatDuration(minutes)} icon="clock" />
         <Stat label="Certificates" value={finished.length} icon="award" />
       </div>
+
+      <section aria-labelledby="streak-h">
+        <SectionTitle id="streak-h" sub="Finishing a lesson logs its minutes. A day counts from 20 minutes.">
+          Your study activity
+        </SectionTitle>
+        <StudyStreak
+          activity={p.activity}
+          goal={p.goal}
+          onGoalChange={setGoal}
+          action={
+            resume && resumeLesson ? (
+              <Link href={`/learn/${resume.slug}/${resumeLesson.id}`} className={buttonClass("contained", "medium", "!bg-white !text-accent-text hover:!bg-accent-soft")}>
+                <Icon name="play" size={13} />
+                Study now
+              </Link>
+            ) : undefined
+          }
+        />
+      </section>
 
       {active.length > 0 && (
         <section aria-labelledby="active-h">
